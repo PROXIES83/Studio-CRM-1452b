@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes produits CRM — Studio CRM 1452B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-900:#0B1E3D;
+    --ink-800:#122A4F;
+    --ink-700:#1B3A66;
+    --line-cyan:#7FE3FF;
+    --line-cyan-dim:rgba(127,227,255,0.35);
+    --paper:#EEF3F8;
+    --paper-dim:#B9C6D9;
+    --signal-amber:#FFB74D;
+    --graphite:#3A4A63;
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink-900); color:var(--paper); font-family:var(--body); line-height:1.5; overflow-x:hidden;
+    background-image:linear-gradient(var(--line-cyan-dim) 1px, transparent 1px),linear-gradient(90deg, var(--line-cyan-dim) 1px, transparent 1px);
+    background-size:64px 64px; background-attachment:fixed; background-position:-1px -1px;
+  }
+  body::before{content:""; position:fixed; inset:0; background:radial-gradient(ellipse at 20% 0%, rgba(20,42,79,0.9), var(--ink-900) 55%); pointer-events:none; z-index:0;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  ::selection{background:var(--signal-amber); color:var(--ink-900);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--signal-amber); outline-offset:3px;}
+
+  header{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px); background:rgba(11,30,61,0.82); border-bottom:1px solid var(--line-cyan-dim);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1140px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:600; font-size:1.05rem; letter-spacing:0.02em;}
+  .brand .mark{width:26px;height:26px; flex:none;}
+  .navlinks{display:flex; align-items:center; gap:28px; font-family:var(--mono); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;}
+  .navlinks a{color:var(--paper-dim); transition:color .2s;}
+  .navlinks a:hover{color:var(--line-cyan);}
+  .navlinks a.active{color:var(--signal-amber);}
+  .navctl{display:flex; align-items:center; gap:14px;}
+  #langToggle{font-family:var(--mono); font-size:0.72rem; letter-spacing:0.05em; background:transparent; border:1px solid var(--graphite); color:var(--paper-dim); padding:6px 10px; border-radius:3px; cursor:pointer; transition:border-color .2s, color .2s;}
+  #langToggle:hover{border-color:var(--line-cyan); color:var(--line-cyan);}
+  .cta{font-family:var(--mono); font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase; background:var(--signal-amber); color:var(--ink-900); font-weight:600; padding:10px 16px; border-radius:3px; border:none; cursor:pointer; display:inline-block; transition:transform .15s, box-shadow .15s;}
+  .cta:hover{transform:translateY(-1px); box-shadow:0 6px 18px rgba(255,183,77,0.28);}
+  @media (max-width:760px){ .navlinks{display:none;} }
+
+  .sheet-label{display:flex; align-items:baseline; gap:10px; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--line-cyan); margin-bottom:14px;}
+  .sheet-label .code{color:var(--signal-amber);}
+  .sheet-label::after{content:""; flex:1; height:1px; background:var(--line-cyan-dim);}
+
+  section{padding:88px 0; position:relative; z-index:1;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em;}
+
+  .page-hero{padding-top:64px; padding-bottom:40px;}
+  .page-hero h1{font-size:clamp(2rem,4vw,3rem); max-width:20ch;}
+  .page-hero p.lede{font-family:var(--body); font-size:1.05rem; color:var(--paper-dim); margin-top:18px; max-width:60ch;}
+
+  .cta-ghost{font-family:var(--mono); font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase; border:1px solid var(--line-cyan-dim); color:var(--paper); padding:10px 16px; border-radius:3px; transition:border-color .2s, color .2s; display:inline-block;}
+  .cta-ghost:hover{border-color:var(--line-cyan); color:var(--line-cyan);}
+
+  /* product cards */
+  .products-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:20px;}
+  @media (max-width:900px){ .products-grid{grid-template-columns:1fr;} }
+  .product-card{border:1px solid var(--graphite); border-radius:6px; padding:26px; display:flex; flex-direction:column;}
+  .product-card.featured{border-color:var(--signal-amber); background:rgba(255,183,77,0.05);}
+  .product-card .scale{font-family:var(--mono); font-size:0.7rem; color:var(--paper-dim); letter-spacing:0.05em;}
+  .product-card h3{font-size:1.15rem; margin:8px 0 6px; color:var(--paper);}
+  .product-card .price{font-family:var(--mono); font-size:0.85rem; color:var(--line-cyan); margin-bottom:12px;}
+  .product-card p.desc{color:var(--paper-dim); font-size:0.9rem; margin-bottom:16px; flex:1;}
+  .product-card ul{list-style:none; margin-bottom:20px;}
+  .product-card li{color:var(--paper-dim); font-size:0.86rem; padding-left:18px; position:relative; margin-bottom:7px;}
+  .product-card li::before{content:"·"; position:absolute; left:2px; color:var(--line-cyan); font-weight:700;}
+  .product-card .cta-ghost{margin-top:auto; text-align:center;}
+
+  /* addons */
+  .addons-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px;}
+  @media (max-width:900px){ .addons-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .addons-grid{grid-template-columns:1fr;} }
+  .addon{border:1px dashed var(--line-cyan-dim); border-radius:6px; padding:18px;}
+  .addon .tag{font-family:var(--mono); font-size:0.65rem; color:var(--signal-amber); letter-spacing:0.06em;}
+  .addon h4{font-family:var(--display); font-size:0.95rem; margin:8px 0 6px; color:var(--paper);}
+  .addon p{color:var(--paper-dim); font-size:0.82rem;}
+
+  /* comparison table */
+  .compare-wrap{overflow-x:auto; margin-top:20px; border:1px solid var(--line-cyan-dim); border-radius:6px;}
+  table.compare{width:100%; border-collapse:collapse; font-size:0.88rem; min-width:640px;}
+  table.compare th, table.compare td{padding:14px 16px; text-align:left; border-bottom:1px solid var(--line-cyan-dim); border-right:1px solid var(--line-cyan-dim);}
+  table.compare th:last-child, table.compare td:last-child{border-right:none;}
+  table.compare tr:last-child td{border-bottom:none;}
+  table.compare thead th{font-family:var(--mono); font-size:0.72rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--line-cyan); background:rgba(127,227,255,0.05);}
+  table.compare td:first-child{font-family:var(--mono); font-size:0.78rem; color:var(--paper-dim);}
+  table.compare td.yes{color:var(--line-cyan); font-weight:600;}
+  table.compare td.dash{color:var(--graphite);}
+
+  /* faq */
+  .faq{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line-cyan-dim); padding:20px 0;}
+  .faq-item h3{font-size:1rem; color:var(--paper); margin-bottom:8px;}
+  .faq-item p{color:var(--paper-dim); font-size:0.92rem;}
+
+  .band{background:var(--ink-800); border-top:1px solid var(--line-cyan-dim); border-bottom:1px solid var(--line-cyan-dim);}
+
+  .final-cta{text-align:center;}
+  .final-cta h2{font-size:clamp(1.6rem,3vw,2.2rem); max-width:26ch; margin:0 auto 16px;}
+  .final-cta p{color:var(--paper-dim); max-width:56ch; margin:0 auto 30px;}
+
+  footer{padding:32px 0 48px; text-align:center;}
+  footer p{font-family:var(--mono); font-size:0.72rem; color:var(--graphite); letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32"><g transform="translate(16,17) scale(0.3)"><ellipse cx="0" cy="8" rx="46" ry="17" fill="none" stroke="#3A4A63" stroke-width="2.4" stroke-dasharray="8 8" transform="rotate(-12)"/><rect x="-11" y="-9" width="22" height="18" rx="2.5" fill="#122A4F" stroke="#7FE3FF" stroke-width="3"/><line x1="0" y1="-9" x2="0" y2="-22" stroke="#7FE3FF" stroke-width="3"/><circle cx="0" cy="-25" r="4.5" fill="#FFB74D"/><line x1="-11" y1="0" x2="-26" y2="0" stroke="#7FE3FF" stroke-width="3"/><rect x="-52" y="-13" width="22" height="26" fill="#0B1E3D" stroke="#7FE3FF" stroke-width="2.6"/><line x1="11" y1="0" x2="26" y2="0" stroke="#7FE3FF" stroke-width="3"/><rect x="30" y="-13" width="22" height="26" fill="#0B1E3D" stroke="#7FE3FF" stroke-width="2.6"/></g></svg>
+      <span data-fr="Studio CRM 1452B" data-en="Studio CRM 1452B">Studio CRM 1452B</span>
+    </div>
+    <div class="navlinks">
+      <a href="index.html#mission" data-fr="Mission" data-en="Mission">Mission</a>
+      <a href="index.html#prestations" data-fr="Prestations" data-en="Services">Prestations</a>
+      <a href="produits.html" class="active" data-fr="Produits CRM" data-en="CRM Products">Produits CRM</a>
+      <a href="index.html#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    </div>
+    <div class="navctl">
+      <button id="langToggle" aria-label="Changer de langue">EN / FR</button>
+      <a class="cta" href="index.html#contact" data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero wrap">
+    <div class="sheet-label"><span class="code">A3</span><span data-fr="CATALOGUE PRODUITS CRM" data-en="CRM PRODUCT CATALOG">CATALOGUE PRODUITS CRM</span></div>
+    <h1 data-fr="Mes produits CRM" data-en="My CRM products">Mes produits CRM</h1>
+    <p class="lede" data-fr="Trois niveaux de CRM, pensés pour grandir avec votre activité, plus des modules à la carte pour aller plus loin sur des besoins précis. Chaque produit embarque des automatisations pilotées par l'IA." data-en="Three CRM tiers, designed to grow with your business, plus à-la-carte modules for specific needs. Every product ships with AI-driven automations.">Trois niveaux de CRM, pensés pour grandir avec votre activité, plus des modules à la carte pour aller plus loin sur des besoins précis. Chaque produit embarque des automatisations pilotées par l'IA.</p>
+  </section>
+
+  <!-- ===================== PRODUCT TIERS ===================== -->
+  <section class="wrap" style="padding-top:0;">
+    <div class="products-grid">
+      <div class="product-card">
+        <span class="scale" data-fr="ÉCH. 1:1 — TPE / INDÉPENDANTS" data-en="SCALE 1:1 — SOLOPRENEURS">ÉCH. 1:1 — TPE / INDÉPENDANTS</span>
+        <h3 data-fr="CRM Essentiel" data-en="Essential CRM">CRM Essentiel</h3>
+        <div class="price" data-fr="à partir de [prix] / mois" data-en="from [price] / month">à partir de [prix] / mois</div>
+        <p class="desc" data-fr="Le socle pour centraliser vos contacts, suivre vos opportunités et ne plus perdre aucune relance." data-en="The foundation to centralize contacts, track opportunities and never miss a follow-up.">Le socle pour centraliser vos contacts, suivre vos opportunités et ne plus perdre aucune relance.</p>
+        <ul>
+          <li data-fr="Gestion contacts &amp; pipeline" data-en="Contact &amp; pipeline management">Gestion contacts &amp; pipeline</li>
+          <li data-fr="Relances automatiques par IA" data-en="AI-powered automatic follow-ups">Relances automatiques par IA</li>
+          <li data-fr="Tableau de bord simple" data-en="Simple dashboard">Tableau de bord simple</li>
+          <li data-fr="1 utilisateur inclus" data-en="1 user included">1 utilisateur inclus</li>
+        </ul>
+        <a class="cta-ghost" href="index.html#contact" data-fr="Demander une démo" data-en="Request a demo">Demander une démo</a>
+      </div>
+
+      <div class="product-card featured">
+        <span class="scale" data-fr="ÉCH. 1:2 — PME" data-en="SCALE 1:2 — SMBs">ÉCH. 1:2 — PME</span>
+        <h3 data-fr="CRM Sur Mesure" data-en="Tailored CRM">CRM Sur Mesure</h3>
+        <div class="price" data-fr="sur devis, selon périmètre" data-en="custom quote, based on scope">sur devis, selon périmètre</div>
+        <p class="desc" data-fr="Un CRM configuré autour de vos process réels, avec automatisations IA et intégrations à vos outils existants." data-en="A CRM configured around your real processes, with AI automations and integrations with your existing tools.">Un CRM configuré autour de vos process réels, avec automatisations IA et intégrations à vos outils existants.</p>
+        <ul>
+          <li data-fr="Modules personnalisés selon vos métiers" data-en="Custom modules tailored to your business">Modules personnalisés selon vos métiers</li>
+          <li data-fr="Automatisations IA (scoring, reporting, alertes)" data-en="AI automations (scoring, reporting, alerts)">Automatisations IA (scoring, reporting, alertes)</li>
+          <li data-fr="Intégrations (email, ERP, outils métiers)" data-en="Integrations (email, ERP, business tools)">Intégrations (email, ERP, outils métiers)</li>
+          <li data-fr="Formation des équipes incluse" data-en="Team training included">Formation des équipes incluse</li>
+        </ul>
+        <a class="cta-ghost" href="index.html#contact" data-fr="Demander un devis" data-en="Request a quote">Demander un devis</a>
+      </div>
+
+      <div class="product-card">
+        <span class="scale" data-fr="ÉCH. 1:4 — ENTREPRISE / INTERNATIONAL" data-en="SCALE 1:4 — ENTERPRISE / INTERNATIONAL">ÉCH. 1:4 — ENTREPRISE / INTERNATIONAL</span>
+        <h3 data-fr="CRM &amp; Plateforme IA" data-en="CRM &amp; AI Platform">CRM &amp; Plateforme IA</h3>
+        <div class="price" data-fr="sur devis, accompagnement long terme" data-en="custom quote, long-term partnership">sur devis, accompagnement long terme</div>
+        <p class="desc" data-fr="Une plateforme CRM étendue, connectée à des agents IA pour automatiser des flux métiers complexes multi-équipes." data-en="An extended CRM platform, connected to AI agents to automate complex, multi-team business workflows.">Une plateforme CRM étendue, connectée à des agents IA pour automatiser des flux métiers complexes multi-équipes.</p>
+        <ul>
+          <li data-fr="Architecture multi-équipes / multi-sites" data-en="Multi-team / multi-site architecture">Architecture multi-équipes / multi-sites</li>
+          <li data-fr="Agents IA pour l'automatisation avancée" data-en="AI agents for advanced automation">Agents IA pour l'automatisation avancée</li>
+          <li data-fr="Accompagnement long terme" data-en="Long-term support partnership">Accompagnement long terme</li>
+          <li data-fr="Utilisateurs illimités" data-en="Unlimited users">Utilisateurs illimités</li>
+        </ul>
+        <a class="cta-ghost" href="index.html#contact" data-fr="Parler à un architecte" data-en="Talk to an architect">Parler à un architecte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ADDONS ===================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sheet-label"><span class="code">A3.1</span><span data-fr="MODULES À LA CARTE" data-en="À LA CARTE MODULES">MODULES À LA CARTE</span></div>
+      <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem); max-width:26ch;" data-fr="Des briques additionnelles, activables à tout moment" data-en="Additional building blocks, activated any time">Des briques additionnelles, activables à tout moment</h2>
+      <div class="addons-grid">
+        <div class="addon">
+          <span class="tag" data-fr="MODULE" data-en="MODULE">MODULE</span>
+          <h4 data-fr="Scoring de leads IA" data-en="AI lead scoring">Scoring de leads IA</h4>
+          <p data-fr="Priorise automatiquement vos prospects selon leur probabilité de conversion." data-en="Automatically prioritizes prospects by conversion likelihood.">Priorise automatiquement vos prospects selon leur probabilité de conversion.</p>
+        </div>
+        <div class="addon">
+          <span class="tag" data-fr="MODULE" data-en="MODULE">MODULE</span>
+          <h4 data-fr="Reporting automatisé" data-en="Automated reporting">Reporting automatisé</h4>
+          <p data-fr="Rapports d'activité générés et envoyés automatiquement à la fréquence souhaitée." data-en="Activity reports generated and sent automatically on your chosen schedule.">Rapports d'activité générés et envoyés automatiquement à la fréquence souhaitée.</p>
+        </div>
+        <div class="addon">
+          <span class="tag" data-fr="MODULE" data-en="MODULE">MODULE</span>
+          <h4 data-fr="Assistant IA de rédaction" data-en="AI writing assistant">Assistant IA de rédaction</h4>
+          <p data-fr="Génère emails, relances et comptes-rendus directement depuis le CRM." data-en="Generates emails, follow-ups and summaries directly from the CRM.">Génère emails, relances et comptes-rendus directement depuis le CRM.</p>
+        </div>
+        <div class="addon">
+          <span class="tag" data-fr="MODULE" data-en="MODULE">MODULE</span>
+          <h4 data-fr="Intégrations sur mesure" data-en="Custom integrations">Intégrations sur mesure</h4>
+          <p data-fr="Connexion à vos outils existants (ERP, facturation, messagerie, etc.)." data-en="Connects to your existing tools (ERP, invoicing, messaging, etc.).">Connexion à vos outils existants (ERP, facturation, messagerie, etc.).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPARISON TABLE ===================== -->
+  <section class="wrap">
+    <div class="sheet-label"><span class="code">A3.2</span><span data-fr="TABLEAU COMPARATIF" data-en="COMPARISON TABLE">TABLEAU COMPARATIF</span></div>
+    <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem); max-width:26ch;" data-fr="Quel produit pour quel besoin ?" data-en="Which product for which need?">Quel produit pour quel besoin ?</h2>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th data-fr="Fonctionnalité" data-en="Feature">Fonctionnalité</th>
+            <th data-fr="Essentiel" data-en="Essential">Essentiel</th>
+            <th data-fr="Sur Mesure" data-en="Tailored">Sur Mesure</th>
+            <th data-fr="Plateforme IA" data-en="AI Platform">Plateforme IA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-fr="Gestion contacts &amp; pipeline" data-en="Contact &amp; pipeline management">Gestion contacts &amp; pipeline</td>
+            <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          </tr>
+          <tr>
+            <td data-fr="Relances automatiques IA" data-en="AI automatic follow-ups">Relances automatiques IA</td>
+            <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          </tr>
+          <tr>
+            <td data-fr="Modules personnalisés" data-en="Custom modules">Modules personnalisés</td>
+            <td class="dash">—</td><td class="yes">✓</td><td class="yes">✓</td>
+          </tr>
+          <tr>
+            <td data-fr="Intégrations tierces (ERP, email...)" data-en="Third-party integrations (ERP, email...)">Intégrations tierces (ERP, email...)</td>
+            <td class="dash">—</td><td class="yes">✓</td><td class="yes">✓</td>
+          </tr>
+          <tr>
+            <td data-fr="Agents IA multi-tâches" data-en="Multi-task AI agents">Agents IA multi-tâches</td>
+            <td class="dash">—</td><td class="dash">—</td><td class="yes">✓</td>
+          </tr>
+          <tr>
+            <td data-fr="Architecture multi-sites" data-en="Multi-site architecture">Architecture multi-sites</td>
+            <td class="dash">—</td><td class="dash">—</td><td class="yes">✓</td>
+          </tr>
+          <tr>
+            <td data-fr="Accompagnement long terme" data-en="Long-term support">Accompagnement long terme</td>
+            <td class="dash">—</td><td data-fr="option" data-en="optional">option</td><td class="yes">✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-family:var(--mono); font-size:0.78rem; color:var(--paper-dim); border-left:2px solid var(--signal-amber); padding-left:14px;" data-fr="Note : contenu et tarifs indicatifs — à remplacer par votre grille réelle avant publication." data-en="Note: illustrative content and pricing — replace with your real pricing grid before publishing.">Note : contenu et tarifs indicatifs — à remplacer par votre grille réelle avant publication.</p>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sheet-label"><span class="code">A3.3</span><span data-fr="QUESTIONS FRÉQUENTES" data-en="FAQ">QUESTIONS FRÉQUENTES</span></div>
+      <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem); max-width:26ch; margin-bottom:20px;" data-fr="Questions fréquentes" data-en="Frequently asked questions">Questions fréquentes</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3 data-fr="Combien de temps pour déployer un CRM Sur Mesure ?" data-en="How long does it take to deploy a Tailored CRM?">Combien de temps pour déployer un CRM Sur Mesure ?</h3>
+          <p data-fr="En général quelques semaines, selon le nombre de modules et d'intégrations nécessaires. Un calendrier précis est proposé après le premier échange." data-en="Generally a few weeks, depending on the number of modules and integrations required. A precise timeline is proposed after the first call.">En général quelques semaines, selon le nombre de modules et d'intégrations nécessaires. Un calendrier précis est proposé après le premier échange.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-fr="Puis-je changer de niveau de produit plus tard ?" data-en="Can I upgrade later?">Puis-je changer de niveau de produit plus tard ?</h3>
+          <p data-fr="Oui, chaque produit est pensé pour évoluer : il est possible de passer d'Essentiel à Sur Mesure, puis à Plateforme IA, sans tout reconstruire." data-en="Yes, every product is designed to grow: you can move from Essential to Tailored, then to the AI Platform, without rebuilding everything.">Oui, chaque produit est pensé pour évoluer : il est possible de passer d'Essentiel à Sur Mesure, puis à Plateforme IA, sans tout reconstruire.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-fr="Travaillez-vous avec des entreprises hors de France ?" data-en="Do you work with companies outside France?">Travaillez-vous avec des entreprises hors de France ?</h3>
+          <p data-fr="Oui, les échanges et livrables peuvent se faire en français ou en anglais, pour des équipes en France comme à l'international." data-en="Yes, discussions and deliverables can be in French or English, for teams in France as well as internationally.">Oui, les échanges et livrables peuvent se faire en français ou en anglais, pour des équipes en France comme à l'international.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL CTA ===================== -->
+  <section class="wrap final-cta">
+    <h2 data-fr="Pas sûr du produit qui vous correspond ?" data-en="Not sure which product fits?">Pas sûr du produit qui vous correspond ?</h2>
+    <p data-fr="Réservons un appel de 30 minutes pour analyser votre besoin et vous orienter vers le bon point de départ." data-en="Let's book a 30-minute call to look at your needs and point you to the right starting point.">Réservons un appel de 30 minutes pour analyser votre besoin et vous orienter vers le bon point de départ.</p>
+    <a class="cta" href="index.html#contact" data-fr="Réserver un appel découverte" data-en="Book a discovery call">Réserver un appel découverte</a>
+  </section>
+</main>
+
+<footer>
+  <p data-fr="© 2026 Studio CRM 1452B · AI Solutions Architect · Sheet A3" data-en="© 2026 Studio CRM 1452B · AI Solutions Architect · Sheet A3">© 2026 Studio CRM 1452B · AI Solutions Architect · Sheet A3</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('langToggle');
+  let lang = 'fr';
+  function applyLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el=>{
+      const val = el.getAttribute('data-' + l);
+      if(val !== null) el.innerHTML = val;
+    });
+  }
+  toggle.addEventListener('click', ()=>{
+    lang = (lang === 'fr') ? 'en' : 'fr';
+    applyLang(lang);
+  });
+</script>
+
+</body>
+</html>
